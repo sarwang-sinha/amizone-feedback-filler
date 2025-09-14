@@ -1,5 +1,5 @@
 # Amizone feedback filler
----
+
 Fill Amizone feedback in seconds  A lightweight JS script for Amity students that auto-fills faculty feedback with neutral ratings and an okay comment. Just copy, paste it in your browser console, and you're done quick, simple, and saves you from the boring task of filling feedback manually.
 
 ## Features
@@ -20,7 +20,30 @@ Fill Amizone feedback in seconds  A lightweight JS script for Amity students tha
 
 The script will automatically:
 - Select neutral ratings for all feedback questions.  
-- Fill the comment box with a default comment ‘okay’.  
+- Fill the comment box with a default comment ‘okay’.
+
+## Customization
+
+You can customize the script according to your preferences:
+
+### Ratings
+The script selects specific checkboxes using their index.  
+To change which ratings are selected, modify these lines in `amizone-feedback-filler.js`
+
+```javascript
+[...Array(25)].forEach((_, i) => markChecked(2 + i * 5));
+[...Array(3)].forEach((_, i) => markChecked(125 + i * 2));
+```
+Adjust the numbers to select different checkboxes as needed.
+
+To change the default comment that will be filled in the feedback form, update this line:
+
+```javascript
+commentBox.value = "okay";
+```
+
+
+
 
 > ⚠️ Use responsibly. This script is intended to save time for students and should not be misused.
 
